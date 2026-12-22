@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "captured_utc": "2026-11-05T11:52:34.379681+00:00",
+  "protection": {
+    "schema_version": 1,
+    "captured_utc": "2026-11-05T11:52:34.386698+00:00",
+    "claimed_condition": "protected",
+    "observed_state": "unknown",
+    "product_status": {
+      "product_version": null,
+      "signatures_version": null,
+      "antimalware_module": "unknown"
+    },
+    "status_error": "Command '['/opt/bitdefender-security-tools/bin/bduitool', 'get', 'ps']' returned non-zero exit status 1.",
+    "components": [
+      {
+        "pid": 1828,
+        "name": "bdsecd"
+      },
+      {
+        "pid": 1831,
+        "name": "epagngd"
+      },
+      {
+        "pid": 1832,
+        "name": "updated"
+      },
+      {
+        "pid": 2805,
+        "name": "bdsecd:networkmonitor"
+      },
+      {
+        "pid": 3087,
+        "name": "bdsecd:kpdd"
+      },
+      {
+        "pid": 3527,
+        "name": "bdsecd:fanotify"
+      },
+      {
+        "pid": 275377,
+        "name": "bdsecd:ctc"
+      },
+      {
+        "pid": 870040,
+        "name": "bdsecd:antimalware"
+      }
+    ],
+    "source": "bduitool get ps and procfs",
+    "visibility": "partial"
+  },
+  "condition": "protected",
+  "hardware": {
+    "cpu": "Intel(R) Xeon(R) Gold 5220 CPU @ 2.20GHz",
+    "logical_cpus": 36,
+    "physical_cores": 18,
+    "effective_cpus": 36,
+    "memory_bytes": 67001524224,
+    "storage_total_bytes": 452514340864,
+    "gpus": [
+      "GPU-37924fa4-4939-81fc-e58b-aafd6ad323f9, NVIDIA GeForce RTX 3060, 595.99.02, 12288, 170.00",
+      "GPU-61d3b4c7-83fe-665f-6829-908f52ad434a, NVIDIA GeForce RTX 4070, 595.99.02, 12282, 200.00"
+    ]
+  },
+  "software": {
+    "system": "Linux",
+    "distribution": "Ubuntu 24.04.5 LTS",
+    "kernel": "7.0.0-42-generic",
+    "architecture": "x86_64",
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "framework_versions": {
+      "pytorch": {
+        "torch": "2.14.1",
+        "torchvision": "0.29.1"
+      },
+      "tensorflow": {
+        "tensorflow": "2.21.0"
+      }
+    },
+    "cpu_governors": [
+      "powersave"
+    ],
+    "lock_hashes": {
+      "uv.lock": "8915ec9b3ea0f5bdbddf4bcb799bf030a610819381f91ad049dd3a7b1262c2e5",
+      "environments/pytorch/uv.lock": "f2fd9edd79f0e44a0a99f1b4aaeab3f9a2985b8f7a7bcd966ff49bc4207e28f2",
+      "environments/tensorflow/uv.lock": "de698f6f2e7f8f348fcd29f2ab346aa5747df0673876382a1cbd10b0bb41e2f8"
+    }
+  }
+}

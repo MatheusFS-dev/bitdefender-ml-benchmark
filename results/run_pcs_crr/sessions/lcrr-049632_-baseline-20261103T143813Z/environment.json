@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "captured_utc": "2026-11-03T14:38:21.586332+00:00",
+  "protection": {
+    "schema_version": 1,
+    "captured_utc": "2026-11-03T14:38:21.586894+00:00",
+    "claimed_condition": "baseline",
+    "observed_state": "unknown",
+    "product_status": {
+      "product_version": null,
+      "signatures_version": null,
+      "antimalware_module": "unknown"
+    },
+    "status_error": "[Errno 2] No such file or directory: '/opt/bitdefender-security-tools/bin/bduitool'",
+    "components": [],
+    "source": "bduitool get ps and procfs",
+    "visibility": "partial"
+  },
+  "condition": "baseline",
+  "hardware": {
+    "cpu": "Intel(R) Xeon(R) Silver 4316 CPU @ 2.30GHz",
+    "logical_cpus": 40,
+    "physical_cores": 20,
+    "effective_cpus": 40,
+    "memory_bytes": 65927753728,
+    "storage_total_bytes": 556307947520,
+    "gpus": [
+      "GPU-3779a262-b84b-c91d-88a4-8865b7aa244b, NVIDIA GeForce RTX 4070, 595.99.02, 12282, 200.00"
+    ]
+  },
+  "software": {
+    "system": "Linux",
+    "distribution": "Ubuntu 26.04.1 LTS",
+    "kernel": "7.0.0-42-generic",
+    "architecture": "x86_64",
+    "python": "3.13.0 | packaged by conda-forge | (main, Nov 27 2024, 19:18:50) [GCC 13.3.0]",
+    "framework_versions": {
+      "pytorch": {
+        "torch": "2.14.1",
+        "torchvision": "0.29.1"
+      },
+      "tensorflow": {
+        "tensorflow": "2.21.0"
+      }
+    },
+    "cpu_governors": [
+      "ondemand"
+    ],
+    "lock_hashes": {
+      "uv.lock": "8915ec9b3ea0f5bdbddf4bcb799bf030a610819381f91ad049dd3a7b1262c2e5",
+      "environments/pytorch/uv.lock": "f2fd9edd79f0e44a0a99f1b4aaeab3f9a2985b8f7a7bcd966ff49bc4207e28f2",
+      "environments/tensorflow/uv.lock": "de698f6f2e7f8f348fcd29f2ab346aa5747df0673876382a1cbd10b0bb41e2f8"
+    }
+  }
+}
