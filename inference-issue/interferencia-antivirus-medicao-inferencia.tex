@@ -1,0 +1,106 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{indentfirst}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[skip=6pt]{caption}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parskip}{0.35em}
+\newcommand{\us}{\,\textmu s}
+
+\title{Interferência do antivírus na medição de inferência de redes neurais}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2.5em}
+
+A atividade do antivírus em segundo plano corrompe as medições de energia por inferência e degrada as de estabilidade da latência. Ela faz isso de forma variável no tempo e impossível de descontar depois. Em três execuções idênticas do mesmo experimento, a energia marginal por inferência variou até 5,6 vezes. Uma variação desse tamanho é maior que os efeitos que o artigo precisa demonstrar, e com ela nenhuma hipótese sobre custo energético pode ser sustentada com esses dados.
+
+\section{Contexto e identificação do problema}
+
+O laboratório do CRR desenvolve pesquisa em comunicações sem fio e aprendizado de máquina. Atualmente, o laboratório está desenvolvendo um artigo científico cujo objetivo é reduzir a razão entre a potência de pico e a potência média (PAPR) de sinais OFDM, o tipo de sinal usado em redes móveis como o 5G, por meio de um agente de aprendizado por reforço. Uma PAPR menor permite que o amplificador do transmissor opere com mais eficiência.
+
+Para que essa proposta tenha valor prático, não basta mostrar que o agente reduz a PAPR. É preciso mostrar também que a rede neural do agente pode ser executada em hardware real, com latência e consumo de energia aceitáveis. Essa demonstração é uma das contribuições centrais do artigo. Para isso, a mesma rede é medida em várias plataformas: duas placas embarcadas, duas GPUs e o processador desta estação de trabalho, que serve de referência para as demais. Medições desse tipo só são válidas em um ambiente controlado, em que nada além do programa medido consome processador, memória ou energia durante as janelas de medição.
+
+O problema apareceu ao repetir a medição de energia no processador. Em uma mesma execução, a potência de repouso medida antes de cada caso caiu de 43,1~W para 27,3~W em poucos minutos, sem nenhuma mudança no experimento. Na repetição seguinte, com o mesmo código e o mesmo protocolo, a potência sob carga subiu de 48,0~W para 59,9~W, e a rede concluiu 21\% menos inferências na mesma janela de tempo. Diferenças desse tamanho entre execuções idênticas não têm explicação no próprio experimento, o que motivou uma inspeção do sistema.
+
+Com todos os programas do usuário fechados, o sistema mostrava \textit{load average} entre 32 e 37 e de 34\% a 46\% do tempo de CPU em espera de disco. Os processos com maior uso de CPU eram instâncias do \texttt{bdsecd}, o serviço do Bitdefender, com 32 threads bloqueadas em leitura de disco, e o disco atendia cerca de 840 leituras por segundo. A ferramenta local do antivírus, \texttt{bduitool}, mostrou uma varredura completa em andamento, iniciada pela administração, sem indicação de progresso nem de término. O comando de pausa falhou mesmo com privilégios de administrador local, com a mensagem ``Scan(s) started by your Administrator''. O produto e as definições de vírus também foram atualizados durante uma das medições.
+
+\section{O que está sendo medido}
+
+O experimento mede o custo de executar uma rede neural pequena, com 145 mil parâmetros e 0,58~MB, em um processador Intel Xeon Gold 5220. Cada inferência leva cerca de 110\us. A energia por inferência é obtida medindo a potência do processador enquanto a rede é executada continuamente por 10~s e dividindo a energia total pelo número de inferências concluídas. A energia marginal desconta a potência de repouso, medida logo antes, para isolar o que a inferência acrescenta.
+
+São grandezas pequenas. Com uma thread, a inferência eleva a potência do processador em apenas 5 a 10~W acima do repouso, e a energia marginal fica abaixo de 1~mJ por inferência. Qualquer carga externa da ordem de poucos watts já é do mesmo tamanho do efeito medido.
+
+\section{Como o antivírus afeta a medição}
+
+\paragraph{1. O medidor de energia não separa processos.} A potência é lida pelo contador RAPL do próprio processador, o único sensor disponível para a CPU. Ele mede o pacote inteiro: todos os núcleos, a cache compartilhada e o controlador de memória, somando todos os processos em execução. A energia gasta pelo antivírus entra integralmente no resultado, como se fosse da rede neural.
+
+\paragraph{2. A carga do antivírus não é constante, então não pode ser descontada.} A energia marginal só é válida se a carga de fundo for igual nas janelas de repouso e de carga. Uma varredura alterna fases de leitura de disco, análise de arquivos e espera. Se ela está mais ativa durante a janela de carga, a energia marginal é inflada. Se está mais ativa durante o repouso, a energia marginal é subestimada. O erro não é ruído simétrico, é um viés de direção desconhecida.
+
+\paragraph{3. Disputa pelo processador.} As threads do antivírus competem com a inferência pelos núcleos, pela cache L3 e pela banda de memória. A rede conclui menos inferências na mesma janela, e a energia por inferência sobe por dois motivos ao mesmo tempo: mais potência no numerador e menos inferências no denominador.
+
+\paragraph{4. Interrupções de E/S e preempção.} A leitura intensa de disco gera interrupções e trabalho do kernel nos mesmos núcleos. Isso interrompe inferências individuais e alonga a cauda da distribuição de latência, que é justamente o que define o pior caso de um sistema de tempo real.
+
+\paragraph{5. Escala e frequência do processador.} A carga extra muda os estados de frequência e de energia do processador. A mesma inferência passa a rodar em condições diferentes de uma execução para outra.
+
+\section{Quanto isso afeta: três execuções idênticas}
+
+O mesmo código, o mesmo modelo, a mesma entrada e o mesmo protocolo foram executados três vezes, com o antivírus em estados diferentes de atividade. O protocolo inclui 10~s de aquecimento e 5~s de repouso antes de cada leitura, o que exclui efeitos térmicos e transitórios. Em um ambiente controlado, as três execuções deveriam coincidir dentro de poucos por cento. A Tabela~\ref{tab:execucoes} resume os resultados.
+
+\begin{table}[!ht]
+\centering
+\caption{Resultados de três execuções idênticas do mesmo experimento. A última coluna é a razão entre o maior e o menor valor.}
+\label{tab:execucoes}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.3cm}rrrr@{}}
+\toprule
+\textbf{Métrica} & \textbf{Exec.~1} & \textbf{Exec.~2} & \textbf{Exec.~3} & \textbf{Maior/menor} \\
+\midrule
+Energia por inferência, 1 thread & 3,95~mJ & 6,26~mJ & 3,58~mJ & 1,75$\times$ \\
+Energia marginal, 1 thread & 0,40~mJ & 2,24~mJ & 0,76~mJ & \textbf{5,6$\times$} \\
+Potência sob carga, 1 thread & 48,0~W & 59,9~W & 45,7~W & 1,31$\times$ \\
+Aumento de potência pela inferência, 1 thread & 4,9~W & 21,4~W & 9,7~W & \textbf{4,4$\times$} \\
+Inferências concluídas em 10~s, 1 thread & 120.990 & 95.476 & 127.039 & 1,33$\times$ \\
+Energia marginal, 18 threads & 5,78~mJ & 4,22~mJ & 4,25~mJ & 1,37$\times$ \\
+Potência de repouso antes de 18 threads & 27,3~W & 36,1~W & 36,2~W & 1,32$\times$ \\
+Desvio padrão da latência, 18 threads & 11,1\us & 30,9\us & 11,1\us & 2,8$\times$ \\
+Latência p99, 1 thread & 128,8\us & 144,6\us & 137,8\us & 1,12$\times$ \\
+Latência mediana, 1 thread & 112,1\us & 111,1\us & 110,3\us & 1,02$\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A latência mediana é quase imune, variando 2\%, porque a rede cabe na cache e cada inferência é curta. Todo o resto é afetado: a energia marginal varia 5,6 vezes, o aumento de potência 4,4 vezes e o desvio padrão da latência 2,8 vezes.
+
+As três execuções só revelaram o problema porque, por sorte, coincidiram com estados diferentes de atividade do antivírus. Se todas tivessem ocorrido no mesmo estado, os resultados pareceriam consistentes entre si, e a contaminação poderia passar despercebida até a publicação.
+
+\section{Como isso compromete a hipótese de um artigo}
+
+\paragraph{O tamanho do efeito deixa de ser uma propriedade do sistema.} Um resultado do artigo é que usar 18 threads, em vez de 1, aumenta o custo energético de cada inferência. A razão entre as energias marginais de 18 threads e de 1 thread foi de 14,4 vezes na execução~1, de 1,9 vez na execução~2 e de 5,6 vezes na execução~3. A conclusão qualitativa se mantém, mas o número que quantifica o efeito pode ser qualquer valor entre 2 e 14 vezes. Ele depende do que o antivírus estava fazendo, não do que está sendo medido.
+
+\paragraph{Comparações entre plataformas podem se inverter.} A energia marginal de 1 thread no Xeon variou de 0,40 a 2,24~mJ. Esse intervalo cobre toda a faixa medida nas duas GPUs, de 0,31 a 0,88~mJ. Conforme a execução escolhida, a CPU parece mais eficiente ou menos eficiente que as GPUs. Uma hipótese do tipo ``a plataforma A gasta menos energia por inferência que a B'' não pode ser confirmada nem refutada com esses dados.
+
+\paragraph{O erro é sistemático, não aleatório.} Ruído aleatório diminui com mais repetições. A interferência do antivírus não diminui, porque depende de um processo externo com fases próprias, que podem coincidir ou não com as janelas de medição. Repetir o experimento muitas vezes não converge para o valor verdadeiro, apenas sorteia estados diferentes do antivírus.
+
+\paragraph{A incerteza publicada fica falsa.} Em uma tabela ou gráfico, cada valor seria apresentado com a variação medida dentro da própria execução. Por exemplo, a latência com 18 threads apareceria como $146{,}5 \pm 11{,}1$\us{} na execução~3. Essa faixa sugere ao leitor que uma nova medição daria um valor parecido. Entre execuções idênticas, porém, o desvio padrão dessa mesma latência foi de 11,1\us{} a 30,9\us{}, e a energia marginal variou 5,6 vezes, algo que a faixa apresentada não mostra. Publicar os valores dessa forma seria declarar uma precisão que a medição não tem.
+
+\paragraph{O resultado não é reprodutível.} Outro grupo, repetindo o experimento em uma máquina sem essa interferência, obteria números diferentes e não conseguiria reproduzir as conclusões. Reprodutibilidade é um requisito básico de revisão, e um revisor atento rejeitaria o trabalho por essa variação.
+
+\paragraph{Não há correção possível depois.} O contador não registra o consumo por processo, e a carga do antivírus muda entre as janelas de repouso e de carga. Não existe forma de subtrair a contribuição do antivírus dos dados já coletados. Cada número contaminado fica inutilizável.
+
+\section{Conclusão}
+
+As medições de latência e energia por inferência são a contribuição central do artigo e precisam refletir apenas o programa medido. Do jeito que o antivírus opera hoje, com varreduras completas e atualizações que podem começar a qualquer momento sem que o usuário consiga suspendê-las, a máquina deixa de ser um ambiente controlado. Os resultados de energia passam a variar até 5,6 vezes entre repetições idênticas, os efeitos medidos ficam do tamanho do erro e as comparações que sustentam as hipóteses do artigo podem se inverter. É um problema grave: compromete diretamente a validade científica do trabalho feito nesta estação. Por isso, é necessário ter controle sobre esses processos, para poder desativar temporariamente a varredura, as atualizações e os demais serviços que interferem no benchmark durante as janelas de medição, reativando-os logo em seguida.
+
+\end{document}
