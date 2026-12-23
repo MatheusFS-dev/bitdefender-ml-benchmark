@@ -1,0 +1,64 @@
+{
+  "source_archive": "sessions/run-without-bitdefender-AI-server.7z",
+  "source_archive_sha256": "dab7a6eb5539fffba150d703c095ebffa9250c34014938f90a22749a724b0810",
+  "imported_at_utc": "2026-12-22T18:46:33.495938+00:00",
+  "files": [
+    {
+      "path": "sessions/69230cb31efc_-baseline-20261222T180804Z/.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "sessions/69230cb31efc_-baseline-20261222T180804Z/environment.json",
+      "sha256": "aa1b85daf6362f31802273e560d8eadc0177225cc533db8af3a1c16b54c7ee28"
+    },
+    {
+      "path": "sessions/69230cb31efc_-baseline-20261222T180804Z/manifest.json",
+      "sha256": "a7d248f0f7b368638e962b298ecfefc8cc4350f9eacb4e5a8665dedf06971a97"
+    },
+    {
+      "path": "sessions/69230cb31efc_-baseline-20261222T180804Z/report/figures/gpu_power_w.pdf",
+      "sha256": "2bfed2f5bfb1cbd719c224ce76bbaac13fa18589c4b0b34a1d7b0afb713af542"
+    },
+    {
+      "path": "sessions/69230cb31efc_-baseline-20261222T180804Z/report/figures/gpu_power_w.png",
+      "sha256": "6a3c53ed661affbd8013f25e289c83abdb9de2bffed87df614f54c044040c880"
+    },
+    {
+      "path": "sessions/69230cb31efc_-baseline-20261222T180804Z/report/figures/gpu_utilization_percent.pdf",
+      "sha256": "6a4a0930efd216487c2c7f526a592cfda0e56c37f943d5f266e144a569d21ae7"
+    },
+    {
+      "path": "sessions/69230cb31efc_-baseline-20261222T180804Z/report/figures/gpu_utilization_percent.png",
+      "sha256": "b9c1840853df3363d6a5ebf12ddd8f427b4ddf3f251b7f5f8062d2d4c05cf84d"
+    },
+    {
+      "path": "sessions/69230cb31efc_-baseline-20261222T180804Z/report/figures/host_cpu_percent.pdf",
+      "sha256": "c962cce9ee77533281e752ae32f9c6b11990ccffb696135e3a46615ff5625a24"
+    },
+    {
+      "path": "sessions/69230cb31efc_-baseline-20261222T180804Z/report/figures/host_cpu_percent.png",
+      "sha256": "4601ab2236abcb2aa936cf79d312f71ee712e68b73485b5515793bbe05824679"
+    },
+    {
+      "path": "sessions/69230cb31efc_-baseline-20261222T180804Z/report/report.html",
+      "sha256": "c7f5e28308d2ae77a560f930d16bb50af2d199c3c5b5c7ce5be634ba7876c979"
+    },
+    {
+      "path": "sessions/69230cb31efc_-baseline-20261222T180804Z/report/summary.csv",
+      "sha256": "1cdbcb97ae2d994289113ebbfa9074085c53edf3c9529e8c38be27ff2e4faae6"
+    },
+    {
+      "path": "sessions/69230cb31efc_-baseline-20261222T180804Z/report/summary.md",
+      "sha256": "08a355217367fb9572e834b97296744f249aeca4faabf088f57317dd12986ee1"
+    },
+    {
+      "path": "sessions/69230cb31efc_-baseline-20261222T180804Z/results.jsonl",
+      "sha256": "88c00e85981df37f6b92c462b05501ffc165215d5398d71f24f7daf161dc3e4f"
+    },
+    {
+      "path": "sessions/69230cb31efc_-baseline-20261222T180804Z/telemetry.jsonl",
+      "sha256": "445298d42793a538006e629851aec292a9a42125ce66e3b70e14d8541e18770f"
+    }
+  ],
+  "raw_sessions_preserved": true
+}

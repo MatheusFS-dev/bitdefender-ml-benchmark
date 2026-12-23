@@ -1,0 +1,49 @@
+{
+  "updated_at_utc": "2026-12-22T18:46:33.569846+00:00",
+  "baseline_session": "69230cb31efc_-baseline-20261222T180804Z",
+  "protected_session": null,
+  "status": "baseline_only_complete",
+  "comparison": "Baseline-only descriptive summary. Protected (with-Bitdefender) columns and chart slots are intentionally left empty.",
+  "planned_cases": 47,
+  "planned_trials": 141,
+  "completed_trials": 141,
+  "failed_trials": 0,
+  "warnings": 0,
+  "contamination": 0,
+  "telemetry_samples": 1090,
+  "telemetry_missed_samples": 0,
+  "telemetry_span_seconds": 1521.016,
+  "telemetry_summary": {
+    "host_cpu_percent_median": 13.3,
+    "host_cpu_percent_max": 100.0,
+    "gpu_utilization_percent_median": 0.0,
+    "gpu_utilization_percent_max": 47.0,
+    "gpu_power_w_median": 26.29,
+    "gpu_power_w_max": 104.65,
+    "bitdefender_process_samples": 0
+  },
+  "environment_caveats": [
+    "Session hostname (69230cb31efc) and effective_cpus=4 out of 40 logical CPUs (20 physical cores) indicate execution inside a 4-CPU capped container or cgroup.",
+    "PyTorch CPU startup repetition 0 (fbf855548ec14fc4-0) took 25.86 s wall time (cold cache) vs 4.54 s and 4.07 s on repetitions 1 and 2; median (4.54 s) is unaffected while SD is inflated.",
+    "Bitdefender bduitool was absent (/opt/bitdefender-security-tools/bin/bduitool not found) and zero Bitdefender processes were observed, consistent with the baseline condition."
+  ],
+  "files": [
+    {
+      "path": "sessions/69230cb31efc_-baseline-20261222T180804Z/environment.json",
+      "sha256": "aa1b85daf6362f31802273e560d8eadc0177225cc533db8af3a1c16b54c7ee28"
+    },
+    {
+      "path": "sessions/69230cb31efc_-baseline-20261222T180804Z/manifest.json",
+      "sha256": "a7d248f0f7b368638e962b298ecfefc8cc4350f9eacb4e5a8665dedf06971a97"
+    },
+    {
+      "path": "sessions/69230cb31efc_-baseline-20261222T180804Z/results.jsonl",
+      "sha256": "88c00e85981df37f6b92c462b05501ffc165215d5398d71f24f7daf161dc3e4f"
+    },
+    {
+      "path": "sessions/69230cb31efc_-baseline-20261222T180804Z/telemetry.jsonl",
+      "sha256": "445298d42793a538006e629851aec292a9a42125ce66e3b70e14d8541e18770f"
+    }
+  ],
+  "verification": "All 47 cases (141/141 trials) completed with zero failures, zero warnings, zero contamination, valid manifest SHA-256, and zero missed telemetry samples."
+}
